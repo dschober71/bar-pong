@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bar Pong</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0d1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: monospace;
+      color: #4adeff;
+    }
+
+    h1 {
+      letter-spacing: 0.3em;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    canvas {
+      border: 2px solid #223344;
+      display: block;
+    }
+
+    p.hint {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+<body>
+  <h1>BAR PONG</h1>
+  <canvas id="gameCanvas"></canvas>
+  <p class="hint">← → Arrow keys to move &nbsp;|&nbsp; SPACE to launch</p>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
