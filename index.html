@@ -8,39 +8,45 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: #0d0d1a;
+      background: #13161f;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      font-family: monospace;
-      color: #4adeff;
+      font-family: 'Tableau Book', 'Benton Sans', 'Arial', sans-serif;
+      color: #4e79a7;
     }
 
     h1 {
-      letter-spacing: 0.3em;
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-      opacity: 0.6;
+      letter-spacing: 0.25em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: #76b7b2;
+      opacity: 0.75;
     }
 
     canvas {
-      border: 2px solid #223344;
+      border: 1px solid #2c3347;
       display: block;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
     }
 
     p.hint {
       margin-top: 10px;
-      font-size: 0.75rem;
-      opacity: 0.4;
+      font-size: 0.72rem;
+      color: #4e79a7;
+      opacity: 0.45;
+      letter-spacing: 0.05em;
     }
   </style>
 </head>
 <body>
-  <h1>BAR PONG</h1>
+  <h1>Bar Pong</h1>
   <canvas id="gameCanvas"></canvas>
-  <p class="hint">← → Arrow keys to move &nbsp;|&nbsp; SPACE to launch</p>
+  <p class="hint">← → Arrow keys to move &nbsp;·&nbsp; SPACE to launch</p>
 
   <script src="config.js"></script>
   <script src="game.js"></script>
