@@ -1,0 +1,11 @@
+I want to learn Claude Code and basic Github using a simple gaming project.
+The idea is to create a game that I would call 'Bar Pong'. On the top of the screen, there are a number of bars, let's start with 7. The bars in the game grow each 2 seconds by 1 or 2 units. the growth should be that way that there is room for aout 20 steps of 'growth for each bar. the bars grow from top to bottom. each time intervall, it is randomly decided, which bar will be growing and also randomly decided, if it growth 1 or 2 steps. the bar that growths blinks very short in a different color.
+On the bottom, there is a horizontal bar like in the classic pong game. the bar can be steered left to right with with arrow keys on keyboard. 
+The challenge for the user is to 'hit' a 'ball' that floats from bottom to top. When the ball hits a bar, the bar shrinks by 2 units and the ball is reflected from that bar towards downwards. when the ball comes down, it either hits the horizontal bar or misses. If it misses, the user looses one of 5 stars. when all 5 stars are gone, the game is over. 
+Like in Pong, if the ball hits the bar, the ball is reflected and moves up again.
+
+Please refer to the classic Pong game and others if I am missing things or ask me.
+
+for learning purposes, also create a config file with colors, number of bars, unit growth steps and such.
+
+Prepare the project for publishing into github.
