@@ -3,52 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bar Pong</title>
+  <title>BarPong</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: #13161f;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: 'Tableau Book', 'Benton Sans', 'Arial', sans-serif;
-      color: #4e79a7;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1b1f2a;
     }
-
-    h1 {
-      letter-spacing: 0.25em;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      color: #76b7b2;
-      opacity: 0.75;
-    }
-
     canvas {
-      border: 1px solid #2c3347;
       display: block;
-      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
-    }
-
-    p.hint {
-      margin-top: 10px;
-      font-size: 0.72rem;
-      color: #4e79a7;
-      opacity: 0.45;
-      letter-spacing: 0.05em;
+      width: 100%;
+      height: 100%;
     }
   </style>
 </head>
 <body>
-  <h1>Bar Pong</h1>
   <canvas id="gameCanvas"></canvas>
-  <p class="hint">← → Arrow keys to move &nbsp;·&nbsp; SPACE to launch</p>
 
+  <script src="tableau.extensions.1.latest.min.js"></script>
   <script src="config.js"></script>
+  <script src="extension.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

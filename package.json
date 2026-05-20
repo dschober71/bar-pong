@@ -1,0 +1,11 @@
+{
+  "name": "barpong-tableau-extension",
+  "version": "1.0.0",
+  "description": "BarPong Tableau Dashboard Extension",
+  "scripts": {
+    "start": "npx http-server . -p 8765 --cors -c-1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

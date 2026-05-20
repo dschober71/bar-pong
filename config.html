@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BarPong — Configure</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1b1f2a;
+      color: #e0e4ed;
+      font-family: 'Tableau Book', 'Benton Sans', Arial, sans-serif;
+      font-size: 14px;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #76b7b2;
+      margin-bottom: 20px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7a99;
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      background: #252a3a;
+      color: #e0e4ed;
+      border: 1px solid #3a4055;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 14px;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: #4e79a7;
+    }
+
+    .error {
+      color: #e15759;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    button {
+      padding: 8px 20px;
+      border-radius: 4px;
+      border: none;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    #btnSave {
+      background: #f28e2b;
+      color: #1b1f2a;
+    }
+
+    #btnSave:hover { background: #d97b20; }
+
+    #btnCancel {
+      background: #252a3a;
+      color: #6b7a99;
+      border: 1px solid #3a4055;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .field-group.half {
+      flex: 1;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      background: #252a3a;
+      color: #e0e4ed;
+      border: 1px solid #3a4055;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #4e79a7;
+    }
+  </style>
+</head>
+<body>
+  <h1>BarPong Setup</h1>
+
+  <div class="field-group">
+    <label for="worksheetSelect">Worksheet</label>
+    <select id="worksheetSelect"></select>
+  </div>
+
+  <div class="field-group">
+    <label for="dimensionSelect">Dimension (bar labels)</label>
+    <select id="dimensionSelect"><option value="">— select worksheet first —</option></select>
+  </div>
+
+  <div class="field-group">
+    <label for="measureSelect">Measure (bar height)</label>
+    <select id="measureSelect"><option value="">— select worksheet first —</option></select>
+  </div>
+
+  <div class="field-row">
+    <div class="field-group half">
+      <label for="sortSelect">Sort bars by</label>
+      <select id="sortSelect">
+        <option value="data">Data order (as in worksheet)</option>
+        <option value="asc">Value ascending</option>
+        <option value="desc">Value descending</option>
+      </select>
+    </div>
+    <div class="field-group half">
+      <label for="maxBarsInput">Max bars shown</label>
+      <input id="maxBarsInput" type="number" min="2" max="200" value="50" />
+    </div>
+  </div>
+
+  <div class="error" id="errorMsg"></div>
+
+  <div class="actions">
+    <button id="btnCancel">Cancel</button>
+    <button id="btnSave">Save &amp; Play</button>
+  </div>
+
+  <script src="tableau.extensions.1.latest.min.js"></script>
+  <script>
+    const wsSelect      = document.getElementById('worksheetSelect');
+    const dimSelect     = document.getElementById('dimensionSelect');
+    const mesSelect     = document.getElementById('measureSelect');
+    const sortSelect    = document.getElementById('sortSelect');
+    const maxBarsInput  = document.getElementById('maxBarsInput');
+    const errorMsg      = document.getElementById('errorMsg');
+
+    function showError(msg) {
+      errorMsg.textContent = msg;
+      errorMsg.style.display = 'block';
+    }
+
+    function clearError() {
+      errorMsg.style.display = 'none';
+    }
+
+    async function loadFields(worksheetName) {
+      dimSelect.innerHTML = '<option value="">Loading…</option>';
+      mesSelect.innerHTML = '<option value="">Loading…</option>';
+      clearError();
+
+      try {
+        const dashboard = tableau.extensions.dashboardContent.dashboard;
+        const ws = dashboard.worksheets.find(w => w.name === worksheetName);
+        if (!ws) return;
+
+        const dataTable = await ws.getSummaryDataAsync({ maxRows: 1 });
+        const columns   = dataTable.columns;
+
+        const dims = columns.filter(c => c.dataType === 'string' || c.dataType === 'date' || c.dataType === 'bool');
+        const meas = columns.filter(c => c.dataType === 'int' || c.dataType === 'float');
+
+        dimSelect.innerHTML = dims.map(c =>
+          `<option value="${c.fieldName}">${c.fieldName}</option>`
+        ).join('');
+
+        mesSelect.innerHTML = meas.map(c =>
+          `<option value="${c.fieldName}">${c.fieldName}</option>`
+        ).join('');
+
+        // Restore saved selections if they exist for this worksheet
+        const saved = tableau.extensions.settings.getAll();
+        if (saved.worksheetName === worksheetName) {
+          if (saved.dimensionField) dimSelect.value = saved.dimensionField;
+          if (saved.measureField)   mesSelect.value = saved.measureField;
+        }
+        if (saved.sortOrder)  sortSelect.value   = saved.sortOrder;
+        if (saved.maxBars)    maxBarsInput.value  = saved.maxBars;
+      } catch (e) {
+        showError('Could not load fields: ' + e.message);
+      }
+    }
+
+    tableau.extensions.initializeDialogAsync().then(() => {
+      const dashboard  = tableau.extensions.dashboardContent.dashboard;
+      const worksheets = dashboard.worksheets;
+      const saved      = tableau.extensions.settings.getAll();
+
+      wsSelect.innerHTML = worksheets.map(w =>
+        `<option value="${w.name}"${w.name === saved.worksheetName ? ' selected' : ''}>${w.name}</option>`
+      ).join('');
+
+      if (worksheets.length === 0) {
+        showError('No worksheets found on this dashboard.');
+        return;
+      }
+
+      loadFields(wsSelect.value);
+
+      wsSelect.addEventListener('change', () => loadFields(wsSelect.value));
+
+      document.getElementById('btnCancel').addEventListener('click', () => {
+        tableau.extensions.ui.closeDialog('cancel');
+      });
+
+      document.getElementById('btnSave').addEventListener('click', async () => {
+        if (!dimSelect.value) { showError('Please select a dimension field.'); return; }
+        if (!mesSelect.value) { showError('Please select a measure field.');   return; }
+        if (dimSelect.value === mesSelect.value) {
+          showError('Dimension and measure must be different fields.');
+          return;
+        }
+        clearError();
+
+        const maxBars = parseInt(maxBarsInput.value, 10);
+        if (isNaN(maxBars) || maxBars < 2) { showError('Max bars must be at least 2.'); return; }
+
+        tableau.extensions.settings.set('worksheetName',  wsSelect.value);
+        tableau.extensions.settings.set('dimensionField', dimSelect.value);
+        tableau.extensions.settings.set('measureField',   mesSelect.value);
+        tableau.extensions.settings.set('sortOrder',      sortSelect.value);
+        tableau.extensions.settings.set('maxBars',        String(maxBars));
+        await tableau.extensions.settings.saveAsync();
+
+        tableau.extensions.ui.closeDialog('save');
+      });
+    });
+  </script>
+</body>
+</html>
